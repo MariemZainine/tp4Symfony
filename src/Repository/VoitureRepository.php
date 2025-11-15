@@ -9,7 +9,7 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<Voiture>
  */
-class VoitureRepository extends ServiceEntityRepository
+class   VoitureRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
@@ -40,4 +40,19 @@ class VoitureRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    public function findBymodele(int $modeleId): array
+    {
+        $entityManager = $this->getEntityManager();
+        $query = $entityManager->createQuery(
+            'SELECT v
+            FROM App\Entity\Voiture v
+            JOIN v.modele m
+            WHERE m.id = :modeleId
+            order BY v.id ASC
+            '
+        )->setParameter('modeleId', $modeleId);
+        return $query->getResult();
+    }
+
 }

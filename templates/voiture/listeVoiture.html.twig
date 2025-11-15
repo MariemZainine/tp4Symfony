@@ -6,14 +6,13 @@
         <td>Modèle</td>
     </tr>
 
-    {% for v in listvoiture %}
+    {% for v in listVoitures %}
         <tr>
             <td>{{ v.serie }}</td>
             <td>{{ v.dateMiseEnMarche | date }}</td>
-            <td>{{ v.modele }}</td>
-            <td><a href="{{ path("delete_voiture", { 'id':v.id } )}}">Supprimer </a></td>
+            <td>{{ v.modele ?? '' }}</td>
+            <td><a href="{{ path("voitureDelete", { 'id':v.id } )}}">Supprimer </a></td>
             <td><a href="{{ path("voitureUpdate", { 'id':v.id } )}}">Update </a></td>
-
         </tr>
-    {% endfor%}
+    {% endfor %}
 </table>

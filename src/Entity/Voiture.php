@@ -24,21 +24,37 @@ class Voiture
     #[ORM\Column(length: 255)]
     private ?\DateTime $Date_Mise_En_Marche = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $Modele = null;
+
 
     #[ORM\Column]
     private ?float $Prix_jour = null;
+
+
 
     /**
      * @var Collection<int, Location>
      */
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'voiture')]
     private Collection $locations;
+    #[ORM\ManyToOne(targetEntity: Modele::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Modele $modele = null;
 
     public function __construct()
     {
         $this->locations = new ArrayCollection();
+    }
+
+    public function getModele(): ?Modele
+    {
+
+        return $this->modele;
+    }
+
+    public function setModele(?Modele $modele): static
+    {
+        $this->modele = $modele;
+        return $this;
     }
 
     public function getId(): ?int
@@ -77,17 +93,6 @@ class Voiture
         return $this;
     }
 
-    public function getModele(): ?string
-    {
-        return $this->Modele;
-    }
-
-    public function setModele(string $Modele): static
-    {
-        $this->Modele = $Modele;
-
-        return $this;
-    }
 
     public function getPrixJour(): ?float
     {
